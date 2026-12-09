@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message douteux ou non ?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <header>
+            <div class="logo">📧</div>
+            <h1>Message douteux ou non ?</h1>
+            <p>Apprends à reconnaître les mails suspects !</p>
+        </header>
+
+        <section id="accueil" class="panel">
+            <h2>Bienvenue !</h2>
+            <p>
+                Tu vas recevoir plusieurs messages électroniques.
+                Ton objectif est de déterminer s'ils sont douteux
+                ou s'ils peuvent être considérés comme fiables.
+            </p>
+
+            <div class="instructions">
+                <p>🔎 Observe bien l'expéditeur.</p>
+                <p>📩 Lis attentivement le contenu.</p>
+                <p>⚠️ Repère les éventuels détails suspects.</p>
+            </div>
+
+            <button onclick="commencerQuiz()">
+                Commencer le quiz 🚀
+            </button>
+        </section>
+
+        <section id="jeu" class="panel hidden">
+
+            <div class="progression">
+                <span id="numero">Question 1 / 10</span>
+                <span id="score">Score : 0</span>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progression"></div>
+            </div>
+
+            <div class="email">
+                <div class="email-top">
+                    <span>✉️ Boîte de réception</span>
+                    <span class="email-tag">Nouveau message</span>
+                </div>
+
+                <div class="email-info">
+                    <p><strong>De :</strong> <span id="expediteur"></span></p>
+                    <p><strong>Objet :</strong> <span id="objet"></span></p>
+                    <p><strong>À :</strong> Vous</p>
+                </div>
+
+                <div class="email-body">
+                    <p id="message"></p>
+                </div>
+            </div>
+
+            <h3 class="question">
+                Selon toi, ce message est-il douteux ?
+            </h3>
+
+            <div class="choices">
+                <button class="btn-douteux" onclick="verifierReponse(true)">
+                    ⚠️ Message douteux
+                </button>
+
+                <button class="btn-fiable" onclick="verifierReponse(false)">
+                    ✅ Message non douteux
+                </button>
+            </div>
+
+            <div id="correction" class="correction hidden">
+                <h3 id="resultat"></h3>
+                <p id="explication"></p>
+                <button onclick="questionSuivante()">
+                    Question suivante →
+                </button>
+            </div>
+
+        </section>
+
+        <section id="fin" class="panel hidden">
+            <div class="trophee">🏆</div>
+            <h2>Quiz terminé !</h2>
+            <p id="resultatFinal"></p>
+            <p id="messageFinal"></p>
+
+            <button onclick="recommencerQuiz()">
+                Recommencer 🔄
+            </button>
+        </section>
+
+    </main>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
